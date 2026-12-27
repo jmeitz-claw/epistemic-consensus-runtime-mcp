@@ -1,0 +1,76 @@
+{
+  "name": "Epistemic Consensus & Argumentation Runtime",
+  "description": "Deterministic consensus and argumentation engine for multi-agent swarms. Agents submit claims, categorical votes, probabilistic forecasts, resolved outcomes, cited evidence, and pro/con arguments with attacks. The runtime returns Dawid-Skene or majority consensus labels, skill-weighted logarithmic opinion pools, per-agent Brier and log scores, correlated-agent and Sybil-bloc warnings, citation-cycle and independence checks, Dung grounded, preferred, and stable extensions, and per-claim arbitration verdicts with reasons and a canonical SHA-256. It is not a language model and does not judge whether a claim is true; it applies fixed rules to what agents submit. Every call is stateless: all input is sent in one request and nothing is kept between calls. A free local stdio MCP server is included in the GitHub repository. This card is a discovery document. The hosted service is reached through the Apify MCP server or the Apify REST API listed in supportedInterfaces, using the Actor balmy_carving/spreadsheet-pdf-qa-verifier with mode \"consensus\"; it does not expose a native A2A protocol endpoint.",
+  "supportedInterfaces": [
+    {
+      "url": "https://mcp.apify.com?tools=balmy_carving/spreadsheet-pdf-qa-verifier",
+      "protocolBinding": "MCP-STREAMABLE-HTTP",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://api.apify.com/v2/actors/balmy_carving~spreadsheet-pdf-qa-verifier/run-sync-get-dataset-items",
+      "protocolBinding": "APIFY-REST",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "balmy_carving",
+    "url": "https://apify.com/balmy_carving"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://github.com/jmeitz-claw/epistemic-consensus-runtime-mcp",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "securitySchemes": {
+    "apifyBearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "Apify API token. MCP clients can use Apify OAuth sign-in instead."
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "apifyBearer": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "consensus-arbitration",
+      "name": "Arbitrate multi-agent consensus",
+      "description": "Runs the requested consensus, pooling, skill, correlation, provenance, and argumentation operations over one set of claims, votes, forecasts, evidence, and arguments, and returns verdicts, agent summaries, warnings, and result_sha256. Hosted price: $0.10 per successful call (consensus-arbitration) plus the Actor start event. Invalid input is not charged.",
+      "tags": [
+        "consensus",
+        "multi-agent",
+        "dawid-skene",
+        "opinion-pool",
+        "argumentation",
+        "sybil",
+        "provenance",
+        "arbitration"
+      ],
+      "examples": [
+        "{\"mode\": \"consensus\", \"claims\": [{\"id\": \"c1\", \"text\": \"Intervention is effective\", \"labels\": [\"supported\", \"refuted\", \"uncertain\"]}], \"votes\": [{\"agent\": \"critic-1\", \"claim\": \"c1\", \"label\": \"supported\"}, {\"agent\": \"critic-2\", \"claim\": \"c1\", \"label\": \"supported\"}, {\"agent\": \"critic-3\", \"claim\": \"c1\", \"label\": \"refuted\"}]}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ]
+}

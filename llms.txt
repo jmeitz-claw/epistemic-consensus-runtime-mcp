@@ -1,0 +1,27 @@
+# Epistemic Consensus & Argumentation Runtime
+
+Deterministic consensus and argumentation engine for multi-agent swarms. Agents submit claims, categorical votes, probabilistic forecasts, resolved outcomes, cited evidence, and pro/con arguments with attacks. The runtime returns consensus labels, pooled probabilities, agent skill scores, correlated-agent and Sybil-bloc warnings, citation-cycle checks, Dung argumentation extensions, and per-claim verdicts with reasons and a canonical SHA-256. It is not a language model and does not decide whether a claim is true. Every call is stateless.
+
+## Ways to run it
+
+- Free local/edge stdio MCP server: `python3 ecar_mcp_stdio.py` (Python 3.12, standard library only).
+- Free local batch CLI: `python3 ecar_cli.py --input quick-consensus-arbitration-demo-input.json`.
+- Hosted pay-per-call: `consensus` mode of https://apify.com/balmy_carving/spreadsheet-pdf-qa-verifier, $0.10 per successful call (`consensus-arbitration`) plus the Actor start event. Invalid input is not charged this event.
+
+## How to call the hosted endpoint
+
+- MCP (Streamable HTTP): https://mcp.apify.com?tools=balmy_carving/spreadsheet-pdf-qa-verifier
+- MCP tool name: balmy_carving--spreadsheet-pdf-qa-verifier
+- MCP auth: Apify OAuth, or header "Authorization: Bearer <Apify API token>".
+- REST: POST https://api.apify.com/v2/actors/balmy_carving~spreadsheet-pdf-qa-verifier/run-sync-get-dataset-items with the input JSON as the body and the same Authorization header.
+
+## Input
+
+- mode: "consensus"
+- claims, votes, forecasts, outcomes, evidence, arguments, attacks
+- operations (optional): submit_claims_and_votes, estimate_consensus, pool_forecasts, score_agent_skill, detect_correlated_agents, audit_evidence_provenance, solve_argumentation, arbitrate_claim_graph
+- options (optional): method, max_em_iters, tol, preferred_cap_args, preferred_acceptance (skeptical: in every preferred extension; credulous: in at least one), prob_clip_eps, correlation_threshold, min_shared_claims
+
+## Local MCP tools
+
+submit_claims_and_votes, estimate_consensus, pool_forecasts, score_agent_skill, detect_correlated_agents, audit_evidence_provenance, solve_argumentation, arbitrate_claim_graph, consensus_step.

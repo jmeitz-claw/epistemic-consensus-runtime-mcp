@@ -1,0 +1,306 @@
+{
+  "mode": "consensus",
+  "claims": [
+    {
+      "id": "c_cache",
+      "text": "Adding a read-through cache cuts p95 checkout latency by at least 20%",
+      "labels": [
+        "supported",
+        "refuted",
+        "uncertain"
+      ]
+    },
+    {
+      "id": "c_cost",
+      "text": "The cache increases monthly infrastructure cost by more than 10%",
+      "labels": [
+        "supported",
+        "refuted",
+        "uncertain"
+      ]
+    }
+  ],
+  "votes": [
+    {
+      "agent": "perf-scout",
+      "claim": "c_cache",
+      "label": "supported",
+      "confidence": 0.85
+    },
+    {
+      "agent": "sre-critic",
+      "claim": "c_cache",
+      "label": "supported",
+      "confidence": 0.8
+    },
+    {
+      "agent": "cost-analyst",
+      "claim": "c_cache",
+      "label": "uncertain",
+      "confidence": 0.5
+    },
+    {
+      "agent": "load-test-bot",
+      "claim": "c_cache",
+      "label": "supported",
+      "confidence": 0.9
+    },
+    {
+      "agent": "skeptic-reviewer",
+      "claim": "c_cache",
+      "label": "refuted",
+      "confidence": 0.6
+    },
+    {
+      "agent": "perf-scout",
+      "claim": "c_cost",
+      "label": "refuted",
+      "confidence": 0.6
+    },
+    {
+      "agent": "sre-critic",
+      "claim": "c_cost",
+      "label": "refuted",
+      "confidence": 0.7
+    },
+    {
+      "agent": "cost-analyst",
+      "claim": "c_cost",
+      "label": "supported",
+      "confidence": 0.75
+    },
+    {
+      "agent": "load-test-bot",
+      "claim": "c_cost",
+      "label": "refuted",
+      "confidence": 0.65
+    },
+    {
+      "agent": "skeptic-reviewer",
+      "claim": "c_cost",
+      "label": "uncertain",
+      "confidence": 0.5
+    }
+  ],
+  "forecasts": [
+    {
+      "agent": "perf-scout",
+      "claim": "c_cache",
+      "p": 0.82
+    },
+    {
+      "agent": "sre-critic",
+      "claim": "c_cache",
+      "p": 0.76
+    },
+    {
+      "agent": "cost-analyst",
+      "claim": "c_cache",
+      "p": 0.55
+    },
+    {
+      "agent": "load-test-bot",
+      "claim": "c_cache",
+      "p": 0.88
+    },
+    {
+      "agent": "skeptic-reviewer",
+      "claim": "c_cache",
+      "p": 0.35
+    },
+    {
+      "agent": "perf-scout",
+      "claim": "c_cost",
+      "p": 0.3
+    },
+    {
+      "agent": "sre-critic",
+      "claim": "c_cost",
+      "p": 0.25
+    },
+    {
+      "agent": "cost-analyst",
+      "claim": "c_cost",
+      "p": 0.7
+    },
+    {
+      "agent": "load-test-bot",
+      "claim": "c_cost",
+      "p": 0.28
+    },
+    {
+      "agent": "skeptic-reviewer",
+      "claim": "c_cost",
+      "p": 0.5
+    },
+    {
+      "agent": "perf-scout",
+      "claim": "h_prev_latency",
+      "p": 0.9
+    },
+    {
+      "agent": "sre-critic",
+      "claim": "h_prev_latency",
+      "p": 0.85
+    },
+    {
+      "agent": "cost-analyst",
+      "claim": "h_prev_latency",
+      "p": 0.6
+    },
+    {
+      "agent": "load-test-bot",
+      "claim": "h_prev_latency",
+      "p": 0.92
+    },
+    {
+      "agent": "skeptic-reviewer",
+      "claim": "h_prev_latency",
+      "p": 0.3
+    },
+    {
+      "agent": "perf-scout",
+      "claim": "h_prev_cost",
+      "p": 0.15
+    },
+    {
+      "agent": "sre-critic",
+      "claim": "h_prev_cost",
+      "p": 0.2
+    },
+    {
+      "agent": "cost-analyst",
+      "claim": "h_prev_cost",
+      "p": 0.45
+    },
+    {
+      "agent": "load-test-bot",
+      "claim": "h_prev_cost",
+      "p": 0.1
+    },
+    {
+      "agent": "skeptic-reviewer",
+      "claim": "h_prev_cost",
+      "p": 0.7
+    }
+  ],
+  "outcomes": [
+    {
+      "claim": "h_prev_latency",
+      "label": "supported",
+      "value": 1
+    },
+    {
+      "claim": "h_prev_cost",
+      "label": "refuted",
+      "value": 0
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e_loadtest",
+      "claim": "c_cache",
+      "source": "internal:load-test-2026-12",
+      "cites": [],
+      "agent": "load-test-bot"
+    },
+    {
+      "id": "e_dashboard",
+      "claim": "c_cache",
+      "source": "internal:latency-dashboard",
+      "cites": [
+        "e_loadtest"
+      ],
+      "agent": "perf-scout"
+    },
+    {
+      "id": "e_vendor_blog",
+      "claim": "c_cache",
+      "source": "blog:cache-vendor",
+      "cites": [
+        "e_vendor_case"
+      ],
+      "agent": "skeptic-reviewer"
+    },
+    {
+      "id": "e_vendor_case",
+      "claim": "c_cache",
+      "source": "blog:cache-vendor-case-study",
+      "cites": [
+        "e_vendor_blog"
+      ],
+      "agent": "skeptic-reviewer"
+    },
+    {
+      "id": "e_pricing",
+      "claim": "c_cost",
+      "source": "vendor:pricing-page",
+      "cites": [],
+      "agent": "cost-analyst"
+    }
+  ],
+  "arguments": [
+    {
+      "id": "a_latency_gain",
+      "claim": "c_cache",
+      "stance": "pro"
+    },
+    {
+      "id": "a_cold_start",
+      "claim": "c_cache",
+      "stance": "con"
+    },
+    {
+      "id": "a_warmup_measured",
+      "claim": "c_cache",
+      "stance": "pro"
+    },
+    {
+      "id": "a_stale_reads",
+      "claim": "c_cache",
+      "stance": "con"
+    },
+    {
+      "id": "a_invalidation_ok",
+      "claim": "c_cache",
+      "stance": "pro"
+    },
+    {
+      "id": "a_bill_increase",
+      "claim": "c_cost",
+      "stance": "pro"
+    },
+    {
+      "id": "a_reserved_capacity",
+      "claim": "c_cost",
+      "stance": "con"
+    }
+  ],
+  "attacks": [
+    {
+      "from": "a_cold_start",
+      "to": "a_latency_gain"
+    },
+    {
+      "from": "a_warmup_measured",
+      "to": "a_cold_start"
+    },
+    {
+      "from": "a_stale_reads",
+      "to": "a_latency_gain"
+    },
+    {
+      "from": "a_invalidation_ok",
+      "to": "a_stale_reads"
+    },
+    {
+      "from": "a_reserved_capacity",
+      "to": "a_bill_increase"
+    }
+  ],
+  "options": {
+    "method": "auto",
+    "preferred_acceptance": "skeptical",
+    "preferred_cap_args": 40
+  }
+}

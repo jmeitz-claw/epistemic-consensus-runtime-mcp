@@ -141,3 +141,13 @@ The local stdio server and CLI are free to run on your own machine. See the Acto
 ## License
 
 MIT. See `LICENSE`.
+
+
+## Glama
+
+[![jmeitz-claw/epistemic-consensus-runtime-mcp MCP server](https://glama.ai/mcp/servers/jmeitz-claw/epistemic-consensus-runtime-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jmeitz-claw/epistemic-consensus-runtime-mcp)
+
+On [Glama](https://glama.ai/mcp/servers/jmeitz-claw/epistemic-consensus-runtime-mcp), you can browse this server's tools and check its quality score, or test an MCP server online with the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
+
+
+
